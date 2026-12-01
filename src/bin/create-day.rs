@@ -25,8 +25,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     create_and_write!("input/day{day}.txt", "")?;
     create_and_write!(
         "src/bin/day{day}.rs",
-        "pub fn main() {{
-    let input = include_str!(\"../../input/day{day}.txt\");
+        "pub const INPUT: &str = include_str!(\"../../input/day{day}.txt\");
+
+pub fn solve(input: &str) -> (u64, u64) {{
+    (0, 0)
+}}
+
+pub fn main() {{
+    let (part1, part2) = solve(INPUT);
+
+    println!(\"Part 1: {{:?}}\", part1);
+    println!(\"Part 2: {{:?}}\", part2);
 }}
 "
     )?;
@@ -38,7 +47,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 mod day{day};
 
 pub fn criterion_benchmark(c: &mut Criterion) {{
-    c.bench_function(\"day {day}\", |b| b.iter(day{day}::main));
+    c.bench_function(\"day {day}\", |b| b.iter(|| day{day}::solve(black_box(day{day}::INPUT))));
 }}
 
 criterion_group!(benches, criterion_benchmark);
