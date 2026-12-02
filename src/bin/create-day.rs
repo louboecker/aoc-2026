@@ -41,7 +41,7 @@ pub fn main() {{
     )?;
     create_and_write!(
         "benches/day{day}/main.rs",
-        "use criterion::{{criterion_group, criterion_main, Criterion}};
+        "use criterion::{{criterion_group, black_box, criterion_main, Criterion}};
 
 #[path = \"../../src/bin/day{day}.rs\"]
 mod day{day};
